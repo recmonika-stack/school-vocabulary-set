@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <title>School & Exams – Combined Sets</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f3f4f6;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .top-bar {
+      margin-bottom: 15px;
+    }
+    .top-bar label {
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .exercise {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 15px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+    .instructions {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    ol {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .gap-input {
+      min-width: 140px;
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid #9ca3af;
+      font-size: 14px;
+    }
+    .word-box {
+      margin: 8px 0 12px 0;
+      font-size: 14px;
+      padding: 6px 8px;
+      background: #e5e7eb;
+      border-radius: 6px;
+    }
+    .mark-line {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
+    }
+    button.secondary {
+      background: #6b7280;
+    }
+    button.key {
+      background: #10b981;
+    }
+    .correct {
+      background: #c8f7c5 !important;
+      border-color: #52b45a !important;
+    }
+    .wrong {
+      background: #f7c5c5 !important;
+      border-color: #d9534f !important;
+    }
+    .solutionBox {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #e0f2fe;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+      font-size: 14px;
+      display: none;
+    }
+    .solutionBox h3 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+    }
+    .mc-select {
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid #9ca3af;
+      font-size: 14px;
+      margin: 0 2px;
+    }
+    #overallResult {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .text-block {
+      padding: 10px 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+    .text-block h3 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>School & Exams – Combined Sets</h1>
+
+  <div class="top-bar">
+    <label for="exerciseSelect">Válaszd ki a feladatot:</label>
+    <select id="exerciseSelect">
+      <option value="ex1">1. Word formation – Complete the sentences (10 items)</option>
+      <option value="ex2">2. Complete the sentences with the verbs from the box (10 items)</option>
+      <option value="ex3">3. Choose the correct words to complete the texts (2 szöveg, 10 item)</option>
+    </select>
+  </div>
+
+  <!-- EXERCISE 1 – WORD FORMATION (10 MONDAT) -->
+  <div id="ex1" class="exercise" data-type="gap-words">
+    <h2>1. Complete the sentences with the correct words.</h2>
+    <p class="instructions">
+      Használd a mondatok végén zárójelben megadott szót, de <strong>más szófajban</strong>
+      (word formation). Írd be a teljes szót.
+    </p>
+    <ol>
+      <!-- Első set -->
+      <li>
+        Students usually attend a
+        <input type="text" class="gap-input" data-correct-options="graduation">
+        ceremony after their final exams and before they leave university.
+        <strong>(GRADUATE)</strong>
+      </li>
+      <li>
+        In many countries, students have to sit important
+        <input type="text" class="gap-input" data-correct-options="exams,examinations">
+        at the end of every year.
+        <strong>(EXAMINE)</strong>
+      </li>
+      <li>
+        My grandma recently decided to
+        <input type="text" class="gap-input" data-correct-options="enrol,enroll">
+        on a course to learn about furniture design.
+        <strong>(ENROLMENT)</strong>
+      </li>
+      <li>
+        Every year, a head boy and head girl of the school are
+        <input type="text" class="gap-input" data-correct-options="elected">
+        by the other students.
+        <strong>(ELECT)</strong>
+      </li>
+      <li>
+        Finn is really
+        <input type="text" class="gap-input" data-correct-options="competitive">
+        and always wants to win.
+        <strong>(COMPETE)</strong>
+      </li>
+      <!-- Második set -->
+      <li>
+        What
+        <input type="text" class="gap-input" data-correct-options="qualification,qualifications">
+        do I need to become a teacher?
+        <strong>(QUALIFY)</strong>
+      </li>
+      <li>
+        Veya is studying English and she has decided to write her 10,000-word
+        <input type="text" class="gap-input" data-correct-options="dissertation">
+        about Irish literature.
+        <strong>(DISSERTATION)</strong>
+      </li>
+      <li>
+        The graduation party is the
+        <input type="text" class="gap-input" data-correct-options="highlight">
+        of the year; it’s after the exams and everyone goes crazy!
+        <strong>(HIGHLIGHT)</strong>
+      </li>
+      <li>
+        Music is an
+        <input type="text" class="gap-input" data-correct-options="optional">
+        subject, but I think everyone should do it because it’s good for our mental health.
+        <strong>(OPTION)</strong>
+      </li>
+      <li>
+        You can do so many
+        <input type="text" class="gap-input" data-correct-options="extracurricular">
+        activities at my school, like volleyball, chess or even beekeeping!
+        <strong>(CURRICULUM)</strong>
+      </li>
+    </ol>
+    <div class="mark-line">Mark: <span class="mark-value">0 / 10</span></div>
+    <button class="key">Megoldókulcs</button>
+    <div class="solutionBox">
+      <h3>Megoldókulcs – Feladat 1</h3>
+      <ol>
+        <li>graduation</li>
+        <li>exams / examinations</li>
+        <li>enrol / enroll</li>
+        <li>elected</li>
+        <li>competitive</li>
+        <li>qualification(s)</li>
+        <li>dissertation</li>
+        <li>highlight</li>
+        <li>optional</li>
+        <li>extracurricular</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- EXERCISE 2 – VERB BOX (10 MONDAT) -->
+  <div id="ex2" class="exercise" data-type="gap-verbs" style="display:none;">
+    <h2>2. Complete the sentences with the verbs from the box.</h2>
+    <p class="instructions">
+      Használd az alábbi igéket: minden igét csak egyszer!
+    </p>
+    <div class="word-box">
+      assemble &nbsp;&nbsp; cram &nbsp;&nbsp; fail &nbsp;&nbsp; hand in &nbsp;&nbsp; maintain &nbsp;&nbsp;
+      attend &nbsp;&nbsp; pass &nbsp;&nbsp; retake &nbsp;&nbsp; skip &nbsp;&nbsp; submit
+    </div>
+    <ol>
+      <!-- Első set -->
+      <li>
+        My uncle had to
+        <input type="text" class="gap-input" data-correct-options="retake">
+        his driving test four times!
+      </li>
+      <li>
+        Everyone must
+        <input type="text" class="gap-input" data-correct-options="submit">
+        their essay tomorrow morning to pass this class.
+      </li>
+      <li>
+        I wish I could
+        <input type="text" class="gap-input" data-correct-options="skip">
+        this French test; I totally forgot to revise for it!
+      </li>
+      <li>
+        In the UK, students have to
+        <input type="text" class="gap-input" data-correct-options="attend">
+        school until they’re sixteen years old.
+      </li>
+      <li>
+        Alex wants to become an architect, so he needs to
+        <input type="text" class="gap-input" data-correct-options="pass">
+        his exams with high marks.
+      </li>
+      <!-- Második set -->
+      <li>
+        If you
+        <input type="text" class="gap-input" data-correct-options="maintain">
+        this standard of practice, then you’ll find the piano exam easy.
+      </li>
+      <li>
+        I want everyone to
+        <input type="text" class="gap-input" data-correct-options="hand in">
+        their essays by Friday!
+      </li>
+      <li>
+        If the fire alarm goes off, everyone should
+        <input type="text" class="gap-input" data-correct-options="assemble">
+        on the sports field.
+      </li>
+      <li>
+        In some countries, students who
+        <input type="text" class="gap-input" data-correct-options="fail">
+        their end of year exams have to go to summer school.
+      </li>
+      <li>
+        I revised the wrong thing for the science test, so I tried to
+        <input type="text" class="gap-input" data-correct-options="cram">
+        what I could at the last minute!
+      </li>
+    </ol>
+    <div class="mark-line">Mark: <span class="mark-value">0 / 10</span></div>
+    <button class="key">Megoldókulcs</button>
+    <div class="solutionBox">
+      <h3>Megoldókulcs – Feladat 2</h3>
+      <ol>
+        <li>retake</li>
+        <li>submit</li>
+        <li>skip</li>
+        <li>attend</li>
+        <li>pass</li>
+        <li>maintain</li>
+        <li>hand in</li>
+        <li>assemble</li>
+        <li>fail</li>
+        <li>cram</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- EXERCISE 3 – KÉT SZÖVEG, DROPDOWN A SZÖVEGBEN (10 ITEM) -->
+  <div id="ex3" class="exercise" data-type="multiple-choice" style="display:none;">
+    <h2>3. Choose the correct words to complete the texts.</h2>
+    <p class="instructions">
+      Válaszd ki a helyes szót / kifejezést minden számozott helyre. Két külön szöveg van.
+    </p>
+
+    <div class="text-block">
+      <h3>Text 1</h3>
+      <p>
+        I went to a
+        <select class="mc-select" data-correct="single-sex">
+          <option value="">-- válassz --</option>
+          <option value="co-educational">co-educational</option>
+          <option value="single-sex">single-sex</option>
+          <option value="formal">formal</option>
+        </select>
+        school – there were only girls there. Some students hated it, but I didn’t mind too much.
+        Sport was really important in school. In fact, we had an hour of sport on our
+        <select class="mc-select" data-correct="timetables">
+          <option value="">-- válassz --</option>
+          <option value="extracurricular">extracurricular</option>
+          <option value="timetables">timetables</option>
+          <option value="curriculum">curriculum</option>
+        </select>
+        every day. The school was very
+        <select class="mc-select" data-correct="academic">
+          <option value="">-- válassz --</option>
+          <option value="academic">academic</option>
+          <option value="compulsory">compulsory</option>
+          <option value="private">private</option>
+        </select>
+        and we were expected to do well in exams. One of the things they encouraged us to do was
+        <select class="mc-select" data-correct="voluntary work">
+          <option value="">-- válassz --</option>
+          <option value="trimester">trimester</option>
+          <option value="scholarship">scholarship</option>
+          <option value="voluntary work">voluntary work</option>
+        </select>.
+        They said it gave us important experience. I helped kids with physical disabilities learn to swim.
+        It was amazing! In fact, I loved it so much that before I went to university, I took a(n)
+        <select class="mc-select" data-correct="gap year">
+          <option value="">-- válassz --</option>
+          <option value="career">career</option>
+          <option value="gap year">gap year</option>
+          <option value="entrance exam">entrance exam</option>
+        </select>
+        and worked for a charity helping disabled children.
+      </p>
+    </div>
+
+    <div class="text-block">
+      <h3>Text 2</h3>
+      <p>
+        My dad wanted me to go to the same expensive
+        <select class="mc-select" data-correct="private">
+          <option value="">-- válassz --</option>
+          <option value="formal">formal</option>
+          <option value="co-educational">co-educational</option>
+          <option value="private">private</option>
+        </select>
+        school he went to. My grandad even saved money to pay for it! The only good thing about that
+        school was that there were three short
+        <select class="mc-select" data-correct="trimesters">
+          <option value="">-- válassz --</option>
+          <option value="dissertations">dissertations</option>
+          <option value="trimesters">trimesters</option>
+          <option value="graduations">graduations</option>
+        </select>,
+        so you had longer holidays. But I really didn’t want to go there. I knew that it would be
+        <select class="mc-select" data-correct="compulsory">
+          <option value="">-- válassz --</option>
+          <option value="voluntary">voluntary</option>
+          <option value="compulsory">compulsory</option>
+          <option value="competitive">competitive</option>
+        </select>
+        and I would have to be good at everything. I didn’t want that stress. I wanted to go to the
+        local
+        <select class="mc-select" data-correct="public">
+          <option value="">-- válassz --</option>
+          <option value="academic">academic</option>
+          <option value="scholarship">scholarship</option>
+          <option value="public">public</option>
+        </select>
+        school where my friends were all going. So … that’s what I did! And I love it. They encourage
+        everyone to try their best, but they realize that the
+        <select class="mc-select" data-correct="grades">
+          <option value="">-- válassz --</option>
+          <option value="grades">grades</option>
+          <option value="scores">scores</option>
+          <option value="levels">levels</option>
+        </select>
+        you get for all your subjects aren’t the only important thing in life. Friendships and hobbies
+        are really important too!
+      </p>
+    </div>
+
+    <div class="mark-line">Mark: <span class="mark-value">0 / 10</span></div>
+    <button class="key">Megoldókulcs</button>
+    <div class="solutionBox">
+      <h3>Megoldókulcs – Feladat 3</h3>
+      <p><strong>Text 1:</strong></p>
+      <ol>
+        <li>single-sex</li>
+        <li>timetables</li>
+        <li>academic</li>
+        <li>voluntary work</li>
+        <li>gap year</li>
+      </ol>
+      <p><strong>Text 2:</strong></p>
+      <ol start="6">
+        <li>private</li>
+        <li>trimesters</li>
+        <li>compulsory</li>
+        <li>public</li>
+        <li>grades</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="checkBtn">Ellenőrzés (aktuális feladat)</button>
+    <button id="resetBtn" class="secondary">Újrakezdés (aktuális feladat)</button>
+  </div>
+
+  <div id="overallResult">Total: 0 / 30 (0%)</div>
+
+  <script>
+    const exerciseSelect = document.getElementById('exerciseSelect');
+    const exercises = document.querySelectorAll('.exercise');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const overallResult = document.getElementById('overallResult');
+
+    function getCurrentExercise() {
+      const id = exerciseSelect.value;
+      return document.getElementById(id);
+    }
+
+    function normalize(str) {
+      return str.trim().toLowerCase();
+    }
+
+    function updateOverall() {
+      let totalScore = 0;
+      let totalMax = 0;
+      exercises.forEach(ex => {
+        const markSpan = ex.querySelector('.mark-value');
+        if (!markSpan) return;
+        const text = markSpan.textContent.trim();
+        const parts = text.split('/');
+        const sc = parseInt(parts[0], 10) || 0;
+        const mx = parseInt(parts[1], 10) || 0;
+        totalScore += sc;
+        totalMax += mx;
+      });
+      const percent = totalMax ? Math.round((totalScore / totalMax) * 100) : 0;
+      overallResult.textContent = `Total: ${totalScore} / ${totalMax} (${percent}%)`;
+    }
+
+    // Feladatsor váltás
+    exerciseSelect.addEventListener('change', () => {
+      const selectedId = exerciseSelect.value;
+      exercises.forEach(ex => {
+        ex.style.display = (ex.id === selectedId) ? 'block' : 'none';
+      });
+    });
+
+    // Ellenőrzés – aktuális feladat
+    checkBtn.addEventListener('click', () => {
+      const current = getCurrentExercise();
+      const type = current.getAttribute('data-type');
+      const markSpan = current.querySelector('.mark-value');
+      let score = 0;
+      let max = 0;
+
+      if (type === 'gap-words' || type === 'gap-verbs') {
+        const inputs = current.querySelectorAll('.gap-input');
+        max = inputs.length;
+        inputs.forEach(input => {
+          const correctOptions = input
+            .getAttribute('data-correct-options')
+            .split(',')
+            .map(o => normalize(o));
+          const user = normalize(input.value);
+          input.classList.remove('correct', 'wrong');
+          if (user && correctOptions.includes(user)) {
+            input.classList.add('correct');
+            score++;
+          } else if (user) {
+            input.classList.add('wrong');
+          }
+        });
+      } else if (type === 'multiple-choice') {
+        const selects = current.querySelectorAll('.mc-select');
+        max = selects.length;
+        selects.forEach(sel => {
+          const correct = sel.getAttribute('data-correct');
+          sel.classList.remove('correct', 'wrong');
+          if (sel.value) {
+            if (sel.value === correct) {
+              sel.classList.add('correct');
+              score++;
+            } else {
+              sel.classList.add('wrong');
+            }
+          }
+        });
+      }
+
+      markSpan.textContent = `${score} / ${max}`;
+      updateOverall();
+    });
+
+    // Reset – aktuális feladat
+    resetBtn.addEventListener('click', () => {
+      const current = getCurrentExercise();
+      const type = current.getAttribute('data-type');
+      const markSpan = current.querySelector('.mark-value');
+
+      if (type === 'gap-words' || type === 'gap-verbs') {
+        const inputs = current.querySelectorAll('.gap-input');
+        const max = inputs.length;
+        markSpan.textContent = `0 / ${max}`;
+        inputs.forEach(input => {
+          input.value = '';
+          input.classList.remove('correct', 'wrong');
+        });
+      } else if (type === 'multiple-choice') {
+        const selects = current.querySelectorAll('.mc-select');
+        const max = selects.length;
+        markSpan.textContent = `0 / ${max}`;
+        selects.forEach(sel => {
+          sel.value = '';
+          sel.classList.remove('correct', 'wrong');
+        });
+      }
+
+      const box = current.querySelector('.solutionBox');
+      if (box) box.style.display = 'none';
+
+      updateOverall();
+    });
+
+    // Megoldókulcs gombok
+    const keyButtons = document.querySelectorAll('.key');
+    keyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ex = btn.closest('.exercise');
+        const box = ex.querySelector('.solutionBox');
+        if (!box) return;
+        box.style.display =
+          (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
+      });
+    });
+
+    // Induláskor állítsuk be, hogy csak az első feladat látszódjon biztosan
+    exerciseSelect.dispatchEvent(new Event('change'));
+    updateOverall();
+  </script>
+</body>
+</html>
